@@ -1,5 +1,6 @@
 import { Router, Request, Response } from 'express';
 import mongoose from 'mongoose';
+import designRoutes from './designs';
 
 const router = Router();
 
@@ -14,5 +15,8 @@ router.get('/health', (req: Request, res: Response) => {
     timestamp: new Date().toISOString(),
   });
 });
+
+// Design routes
+router.use('/designs', designRoutes);
 
 export default router;
