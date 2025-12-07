@@ -1,0 +1,27 @@
+{
+  "name": "svg-design-manager",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "npm run dev --workspace=@svg-manager/server",
+    "dev:client": "npm run dev --workspace=@svg-manager/client",
+    "build": "npm run build --workspaces",
+    "build:server": "npm run build --workspace=@svg-manager/server",
+    "build:client": "npm run build --workspace=@svg-manager/client",
+    "lint": "npm run lint --workspaces",
+    "type-check": "npm run type-check --workspaces"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.55.0",
+    "prettier": "^3.1.0",
+    "typescript": "^5.3.3"
+  }
+}
