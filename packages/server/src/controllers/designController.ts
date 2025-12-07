@@ -2,6 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import { Design } from '../models/Design';
 import { createError } from '../middleware/errorHandler';
 import { ApiResponse, UploadResponse } from '@svg-manager/shared';
+import { processSvgDesign } from '../services/svgProcessor';
 
 /**
  * Upload SVG file and create initial design record
@@ -39,6 +40,11 @@ export const uploadDesign = async (
     };
 
     res.status(201).json(response);
+
+    // Process SVG asynchronously (don't wait for completion)
+    processSvgDesign(design._id.toString()).catch((error) => {
+      console.error('Error processing SVG:', error);
+    });
   } catch (error) {
     next(error);
   }
