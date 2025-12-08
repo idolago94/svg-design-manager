@@ -3,10 +3,10 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import axios from '../api/axios';
 import { Design } from '@svg-manager/shared';
 import DesignMetadata from '../components/DesignMetadata';
+import CanvasPreview from '../components/CanvasPreview';
 import Loader from '../components/svgs/Loader';
 import InfoIcon from '../components/svgs/InfoIcon';
 import LeftChevron from '../components/svgs/LeftChevron';
-import GalleryIcon from '../components/svgs/GalleryIcon';
 
 const DesignDetails = () => {
   const { id } = useParams<{ id: string }>();
@@ -94,13 +94,9 @@ const DesignDetails = () => {
         <p className="text-gray-600">{design.filename}</p>
       </div>
 
-      {/* Canvas Preview Placeholder */}
-      <div className="card mb-8 bg-gray-50">
-        <div className="text-center py-12">
-          <GalleryIcon className="h-16 w-16 mb-4" />
-          <h3 className="text-lg font-semibold text-gray-900 mb-1">Canvas Preview</h3>
-          <p className="text-gray-600">Coming soon</p>
-        </div>
+      {/* Canvas Preview */}
+      <div className="mb-8">
+        <CanvasPreview design={design} />
       </div>
 
       {/* Metadata */}
