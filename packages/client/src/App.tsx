@@ -3,6 +3,7 @@ import Layout from './components/Layout';
 import Home from './pages/Home';
 import Upload from './pages/Upload';
 import DesignsList from './pages/DesignsList';
+import DesignDetails from './pages/DesignDetails';
 
 function App() {
   return (
@@ -12,15 +13,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/upload" element={<Upload />} />
           <Route path="/designs" element={<DesignsList />} />
-          <Route
-            path="/designs/:id"
-            element={
-              <div className="text-center">
-                <h1 className="text-3xl font-bold text-gray-900">Design Details</h1>
-                <p className="text-gray-600 mt-4">Coming soon</p>
-              </div>
-            }
-          />
+          <Route path="/designs/:id" element={<DesignDetails />} />
         </Routes>
       </Layout>
     </Router>
