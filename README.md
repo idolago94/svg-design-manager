@@ -1,6 +1,18 @@
 # SVG Design Manager
 
-A full-stack application for uploading, processing, and visualizing SVG files with rectangle validation and interactive canvas preview.
+A full-stack TypeScript monorepo application for uploading, processing, and visualizing SVG files. Upload SVG files containing rectangles, automatically validate their coordinates, calculate coverage metrics, and view them on an interactive HTML Canvas with hover tooltips.
+
+**Key Features:**
+- 📤 Upload SVG files with drag-and-drop interface
+- 🔍 Automatic rectangle extraction and validation
+- 📊 Coverage ratio and metrics calculation
+- 🎨 Interactive HTML Canvas preview with hover tooltips
+- ⚠️ Issue detection (empty files, out-of-bounds rectangles)
+- 💾 MongoDB storage with RESTful API
+
+**Assignment**: Techtopia Full-Stack Home Assignment
+**Status**: ✅ Production Ready
+**Version**: 1.0.0
 
 ## 🏗️ Project Structure
 
@@ -37,37 +49,48 @@ svg-design-manager/
 - npm or yarn
 - Docker and Docker Compose (for MongoDB)
 
-## 🚀 Getting Started
+## 🚀 Quick Start
 
-### 1. Clone and Install
+### 1. Install Dependencies
+
+From the project root:
 
 ```bash
-cd /Users/idolago/Documents/workspace/svg-design-manager
 npm install
 ```
 
-### 2. Setup MongoDB
+This will install dependencies for all packages (client, server, and shared).
 
-Start MongoDB using Docker Compose:
+### 2. Setup MongoDB with Docker
 
+The project uses MongoDB running in a Docker container. Make sure Docker is installed and running on your system.
+
+**Start MongoDB:**
 ```bash
 docker-compose up -d
 ```
 
-Verify MongoDB is running:
+**Verify MongoDB is running:**
 ```bash
 docker ps
+# Should show a container named "svg-manager-mongo" running
 ```
+
+**MongoDB Connection Details:**
+- Host: `localhost`
+- Port: `27017`
+- Database: `svg-designs`
+- Connection String: `mongodb://localhost:27017/svg-designs`
 
 ### 3. Configure Environment Variables
 
-#### Backend
+#### Backend Environment
 ```bash
 cd packages/server
 cp .env.example .env
 ```
 
-Edit `.env` if needed:
+Default `.env` configuration (usually no changes needed):
 ```env
 PORT=3001
 MONGODB_URI=mongodb://localhost:27017/svg-designs
@@ -76,13 +99,13 @@ MAX_FILE_SIZE=5242880
 NODE_ENV=development
 ```
 
-#### Frontend
+#### Frontend Environment
 ```bash
 cd packages/client
 cp .env.example .env
 ```
 
-The default configuration should work:
+Default `.env` configuration (usually no changes needed):
 ```env
 VITE_API_URL=http://localhost:3001/api
 ```
@@ -95,24 +118,61 @@ mkdir -p packages/server/uploads
 
 ### 5. Build Shared Package
 
+The shared package contains TypeScript types used by both client and server:
+
 ```bash
 cd packages/shared
 npm run build
 cd ../..
 ```
 
-### 6. Start Development Servers
+### 6. Run the Application
 
+#### Option A: Run Both Services (Recommended)
 From the root directory:
 
 ```bash
-# Start both frontend and backend
 npm run dev
-
-# Or start them separately:
-npm run dev:server  # Backend on http://localhost:3001
-npm run dev:client  # Frontend on http://localhost:5173
 ```
+
+This will start:
+- **Backend API**: http://localhost:3001
+- **Frontend App**: http://localhost:5173
+
+#### Option B: Run Services Separately
+
+In separate terminal windows:
+
+**Terminal 1 - Backend:**
+```bash
+npm run dev:server
+# Server runs on http://localhost:3001
+```
+
+**Terminal 2 - Frontend:**
+```bash
+npm run dev:client
+# Client runs on http://localhost:5173
+```
+
+### 7. Verify Setup
+
+Open your browser and navigate to:
+```
+http://localhost:5173
+```
+
+You should see the SVG Design Manager upload page!
+
+## 🎯 Complete Setup Script
+
+For convenience, here's the complete setup in one script (run from project root):
+
+```bash
+sh ./setup.sh
+```
+
+Then open http://localhost:5173 in your browser.
 
 ## 📁 Workspace Commands
 
@@ -209,15 +269,101 @@ GET /api/designs/:id
 
 ## 🎨 Features
 
-- ✅ SVG file upload with validation
-- ✅ Automatic SVG parsing and rectangle extraction
-- ✅ Issue detection (EMPTY, OUT_OF_BOUNDS)
-- ✅ Coverage ratio calculation
-- ✅ Interactive canvas preview with proper scaling
-- ✅ Rectangle hover/click for detailed information
-- ✅ Visual highlighting of out-of-bounds rectangles
-- ✅ Responsive design list view
-- ✅ Detailed design metadata display
+### Core Functionality
+- ✅ **SVG Upload**: Drag & drop or file selection with client-side validation
+- ✅ **Automatic Parsing**: Extracts SVG dimensions and all `<rect>` elements
+- ✅ **Issue Detection**: Identifies EMPTY (no rectangles) and OUT_OF_BOUNDS rectangles
+- ✅ **Metrics Calculation**: Accurate coverage ratio and rectangle count
+- ✅ **MongoDB Storage**: Persistent storage with Mongoose ODM
+
+### Canvas Visualization
+- ✅ **HTML Canvas Rendering**: Rectangles drawn with `fillRect()` API
+- ✅ **Smart Scaling**: Preserves aspect ratio with 20px padding
+- ✅ **Color Accuracy**: Original fill colors applied
+- ✅ **Visual Highlighting**: Red stroke (2px) for out-of-bounds rectangles
+
+### Interactive Features
+- ✅ **Mouse Tracking**: Real-time cursor position tracking
+- ✅ **Hit Detection**: Accurate rectangle selection accounting for canvas transformations
+- ✅ **Hover Feedback**: Blue stroke (3px) highlights hovered rectangles
+- ✅ **Tooltips**: Displays position, size, fill color, area, and status
+- ✅ **Cursor Change**: Pointer cursor indicates clickable rectangles
+
+### User Experience
+- ✅ **Responsive Design**: Works on mobile, tablet, and desktop
+- ✅ **Loading States**: Clear feedback during async operations
+- ✅ **Error Handling**: Graceful error messages and 404 pages
+- ✅ **Design List**: Grid view with status badges and metrics
+- ✅ **Design Details**: Comprehensive metadata and rectangles table
+
+## 📖 Usage Examples
+
+### Uploading an SVG
+
+1. Navigate to http://localhost:5173/upload
+2. Drag & drop an SVG file or click to select
+3. Wait for upload confirmation
+4. Automatically redirected to design details page
+
+### Viewing Designs
+
+1. Navigate to http://localhost:5173/designs
+2. Browse grid of uploaded designs
+3. See status badges (pending, processing, completed, failed)
+4. View coverage ratio and rectangle count
+5. Click any card to view details
+
+### Exploring Canvas Preview
+
+1. Open any completed design details page
+2. View canvas with scaled rectangles
+3. Hover over rectangles to see tooltip with:
+   - Position (x, y coordinates)
+   - Size (width × height)
+   - Fill color (hex code)
+   - Calculated area
+   - Status (OK or Out of Bounds)
+4. Notice visual feedback:
+   - Normal rectangles: Fill color only
+   - Out-of-bounds: Red 2px stroke
+   - Hovered: Blue 3px stroke
+
+### Using the API
+
+**Upload SVG via cURL**:
+```bash
+curl -X POST http://localhost:3001/api/designs/upload \
+  -F "file=@path/to/your-design.svg"
+```
+
+**List all designs**:
+```bash
+curl http://localhost:3001/api/designs | jq '.'
+```
+
+**Get specific design**:
+```bash
+curl http://localhost:3001/api/designs/<design-id> | jq '.'
+```
+
+## ⚠️ Known Limitations
+
+### Scope Limitations (by design)
+- **SVG Features**: Only `<rect>` elements are parsed. Other SVG shapes (circle, path, polygon, etc.) are ignored
+- **Transforms**: SVG transforms, groups, and complex layouts are not supported
+- **Styling**: Only the `fill` attribute is extracted. Stroke, opacity, and CSS styles are ignored
+- **Canvas Keyboard Navigation**: Hover/tooltip feature requires mouse (inherent limitation of canvas element)
+
+### Technical Constraints
+- **File Size**: Maximum upload size is 5MB (configurable in `.env`)
+- **File Format**: Only `.svg` files accepted
+- **MIME Types**: Validated as `image/svg+xml`, `application/svg+xml`, or `text/xml`
+- **Browser Support**: Requires modern browsers with Canvas API support
+
+### Current Behavior
+- **Mobile Hover**: Touch devices can't hover - tap to simulate (basic touch support)
+- **Processing Time**: Large/complex SVGs may take 1-2 seconds to process
+- **Overlapping Rectangles**: Topmost rectangle selected on hover (as designed)
 
 ## 🐛 Troubleshooting
 
@@ -263,14 +409,29 @@ cd packages/server
 npm start
 ```
 
-## 🧹 Clean Up
+## 🛑 Stopping the Application
 
+### Stop Development Servers
+Press `Ctrl+C` in the terminal where `npm run dev` is running.
+
+If running services separately, press `Ctrl+C` in each terminal.
+
+### Stop MongoDB
 ```bash
-# Stop MongoDB
+# Stop MongoDB container (data is preserved)
 docker-compose down
 
-# Remove MongoDB data (warning: deletes all data)
+# Stop and remove MongoDB data (warning: deletes all data permanently)
 docker-compose down -v
+```
+
+### Kill Ports (if processes don't stop cleanly)
+```bash
+# Kill backend process on port 3001
+lsof -ti:3001 | xargs kill -9
+
+# Kill frontend process on port 5173
+lsof -ti:5173 | xargs kill -9
 ```
 
 ## 📝 Development Notes
@@ -279,14 +440,5 @@ docker-compose down -v
 - The shared package must be built before running client/server in development
 - File uploads are stored in `packages/server/uploads/`
 - MongoDB data persists in a Docker volume
-
-## 🤝 Contributing
-
-1. Follow the existing code style
-2. Use TypeScript for all new code
-3. Run `npm run type-check` before committing
-4. Test with all three example SVG files
-
-## 📄 License
-
-MIT
+- Canvas rendering uses save/restore for transformation isolation
+- Coordinate conversion accounts for padding and scale transformations
