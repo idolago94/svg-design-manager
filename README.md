@@ -170,6 +170,9 @@ For convenience, here's the complete setup in one script (run from project root)
 
 ```bash
 sh ./setup.sh
+
+# Start the application
+npm run dev
 ```
 
 Then open http://localhost:5173 in your browser.
