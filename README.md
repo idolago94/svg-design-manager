@@ -169,6 +169,7 @@ You should see the SVG Design Manager upload page!
 For convenience, here's the complete setup in one script (run from project root):
 
 ```bash
+# Install dependencies, Start MongoDB, Setup environment files, Create uploads directory, Build shared package
 sh ./setup.sh
 
 # Start the application
